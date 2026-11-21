@@ -13,7 +13,7 @@ def extractPixmap(imgTag: str) -> QPixmap:
     src = re.search(r"<img src='([^']+)'", imgTag).group(1)
 
     assert QT_RESOURCE_PROVIDER_OK == src.startswith(STOCK_ICON_URL_SCHEME)
-    if not QT_RESOURCE_PROVIDER_OK:  # PyQt5, PySide6 as of 11/2026 (PYSIDE-3518)
+    if not QT_RESOURCE_PROVIDER_OK:  # PySide6 as of 11/2026 (PYSIDE-3518)
         assert not PYQT6, "PyQt6 should support this"
         assert src.startswith(qTempDir())
         assert src.endswith(".png")
@@ -70,7 +70,7 @@ def testStockIconImgTagDpr(mainWindow, monkeypatch):
 
 
 def testStockIconImgTagStandardIcon(mainWindow, monkeypatch):
-    # Qt 5 can't pass devicePixelRatio to QIcon.pixmap()
+    # Without a resource provider, the PNG file's name doesn't depend on the dpr
     ratios = [1] if not QT_RESOURCE_PROVIDER_OK else [1.0, 1.5, 2.0]
 
     for dpr in ratios:

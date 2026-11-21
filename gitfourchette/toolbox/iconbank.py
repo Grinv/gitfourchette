@@ -129,10 +129,7 @@ def stockIconResourceProvider(url: QUrl) -> QPixmap | None:
         pixmap = _stockIconPixmapCache[key]
     except KeyError:
         icon = stockIcon(iconId)
-        if QT5:  # Qt 5 compat: no devicePixelRatio argument in ctor
-            pixmap = icon.pixmap(QSize(size, size))
-        else:
-            pixmap = icon.pixmap(QSize(size, size), dpr)
+        pixmap = icon.pixmap(QSize(size, size), dpr)
         _stockIconPixmapCache[key] = pixmap
 
         # print(f"{len(_stockIconPixmapCache)} pixmaps cached, "
@@ -150,12 +147,12 @@ def stockIconImgTag(iconId: str, size: int = 16) -> str:
     On PyQt6, pixmaps remain in memory. Before the first use, call
     QTextDocument.setDefaultResourceProvider(stockIconResourceProvider).
 
-    On PySide6 and PyQt5, pixmaps are written to the temporary directory.
+    On PySide6, pixmaps are written to the temporary directory.
     """
 
     src = f"{STOCK_ICON_URL_SCHEME}:{iconId}#{size}"
 
-    # Neither PyQt5 nor PySide6 support QTextDocument.setDefaultResourceProvider(),
+    # PySide6 doesn't support QTextDocument.setDefaultResourceProvider(),
     # so we can't pass our internal URL. Use a PNG file in the temp dir.
     if not QT_RESOURCE_PROVIDER_OK:  # pragma: no cover
         internalSrc = src

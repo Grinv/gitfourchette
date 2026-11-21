@@ -75,7 +75,7 @@ def blameWindow(tempDir, mainWindow) -> Iterator[BlameWindow]:
     del blameWindow._unitTestRepoWidget
 
     with suppress(RuntimeError):  # The test may have deleted the window already
-        if blameWindow.isVisible():  # Only close if the test hasn't closed the window itself (Qt 5 compat)
+        if blameWindow.isVisible():  # Only close if the test hasn't closed the window itself
             blameWindow.close()
 
 
